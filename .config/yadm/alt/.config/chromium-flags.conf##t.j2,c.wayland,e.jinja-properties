@@ -2,6 +2,7 @@
 --disable-features=UseSkiaRenderer
 --gtk-version=4
 --ozone-platform=wayland
+--ozone-platform-hint=wayland
 --password-store=gnome-libsecret
 --disk-cache-dir={{ XDG_RUNTIME_DIR }}/chromium
 --enable-parallel-downloading

@@ -12,12 +12,14 @@ d3d9.maxFrameLatency = 1
 dxvk.tearFree = False
 dxgi.maxFrameRate = 160
 d3d9.maxFrameRate = 160
-dxgi.syncInterval = 0
-d3d9.presentInterval = 0
+dxvk.maxFrameRate = 160
+dxgi.syncInterval = 1
+d3d9.presentInterval = 1
 {%- else %}
 dxvk.tearFree = True
 dxgi.maxFrameRate = 60
 d3d9.maxFrameRate = 60
+dxvk.maxFrameRate = 60
 dxgi.syncInterval = 1
 d3d9.presentInterval = 1
 {%- endif %}
@@ -49,6 +51,9 @@ dxgi.maxFrameRate = 60
 
 # [bioshock.exe]
 
+# [Cyberpunk2077.exe]
+# dxvk.maxFrameRate = 120
+
 # [Borderlands2.exe]
 # dxgi.customVendorId = 10de
 # dxgi.hideAmdGpu = True
@@ -74,11 +79,6 @@ dxgi.maxFrameRate = 60
 dxgi.maxFrameLatency = 0
 
 # [MonsterHunterWorld.exe]
-# dxgi.customVendorId = 10de
-# dxgi.hideAmdGpu = True
-# dxgi.hideNvidiaGpu = False
-# dxgi.customDeviceId = 2684
-# dxgi.customDeviceDesc = "NVIDIA GeForce RTX 4090"
 
 # [nioh2.exe]
 

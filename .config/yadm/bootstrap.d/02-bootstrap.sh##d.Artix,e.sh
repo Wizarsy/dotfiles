@@ -142,7 +142,7 @@ desktop-bootstrap() {
     papirus-icon-theme mpv qbittorrent obs-studio teamspeak discord kdiskmark qdiskinfo
   )
   local deps_pkgs=(
-    xorg-xhost gvfs gst-plugins-good gst-libav
+    xorg-xhost gvfs gst-plugins-good gst-libav qt6-5compat
   )
   $INSTALL "${pkgs[@]}"
   $INSTALL --asdeps "${deps_pkgs[@]}"
@@ -159,7 +159,7 @@ hyprland-bootstrap() {
   local pkgs=(
     hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
     xdg-desktop-portal-termfilechooser-hunkyburrito-git hyprpolkitagent
-    hyprlauncher hypridle hyprqt6engine hyprpaper
+    hyprlauncher hypridle hyprqt6engine hyprpaper xsettingsd
   )
   local deps_pkgs=(gnome-keyring)
   $INSTALL "${pkgs[@]}"

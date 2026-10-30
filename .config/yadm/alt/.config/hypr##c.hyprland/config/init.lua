@@ -1,6 +1,16 @@
 local path = os.getenv("PATH")
 local home = os.getenv("HOME")
 
+local M = {}
+local opts = {}
+
+function M.setup(...)
+end
+
+function M.screenshot(...)
+end
+
+
 hl.on("hyprland.start", function()
   local display_controller = io.popen("lspci -kd ::03xx", "r")
   if display_controller then
@@ -53,12 +63,15 @@ hl.on("hyprland.start", function()
   hl.env("GDK_BACKEND", "wayland")
   hl.env("GDK_SCALE", "1")
   hl.env("GTK_USE_PORTAL", "1")
+  hl.env("GDK_DEBUG", "portals")
+  hl.env("ADW_DISABLE_PORTAL", "1")
+  -- hl.env("GTK_THEME", "Adwaita:dark")
 
   hl.env("QT_QPA_PLATAFORM", "wayland;xcb")
   hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")
   hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
-  hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
   -- hl.env("QT_SCALE_FACTOR_ROUNDING_POLICY", "RoundPreferFloor")
+  hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 
   hl.env("ELM_DISPLAY", "wl")
   hl.env("ELM_SCALE", "1")
@@ -81,31 +94,9 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
   hl.exec_cmd("hypridle")
   hl.exec_cmd("hyprlauncher -d")
-
-  hl.exec_cmd("gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface font-hinting 'full'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface font-rga-order 'rgb'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface text-scaling-factor 1.0")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface toolbar-icons-size 'small'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface toolbar-style 'icons'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.sounds input-feedback-sounds true")
-  hl.exec_cmd("gsettings set org.gnome.desktop.sounds event-sounds true")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
-
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface font-name " ..
-    "'" .. os.getenv("FONT") .. " " .. os.getenv("FONTSIZE") .. "'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface document-font-name " ..
-    "'" .. os.getenv("DOCFONT") .. " " .. os.getenv("DOCFONTSIZE") .. "'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface monospace-font-name " ..
-    "'" .. os.getenv("MONOFONT") .. " " .. os.getenv("MONOFONTSIZE") .. "'")
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme" .. os.getenv("ICONTHEME"))
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme" .. os.getenv("XCURSOR_THEME"))
-  hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-size" .. os.getenv("XCURSOR_SIZE"))
-  -- hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme $gtkTheme")
-  -- hl.exec_cmd("dbus-update-activation-environment --all")
 end)
 
+-- hl.exec_cmd("dbus-update-activation-environment --all")
 ---@param m HL.Monitor
 hl.on("monitor.added", function(m)
   local monitors = hl.get_monitors()
@@ -137,13 +128,13 @@ end)
 -- end)
 
 hl.workspace_rule({
-  workspace = "9",
+  workspace = "10",
   monitor = hl.get_config("cursor.default_monitor") or hl.get_monitors()[1].name,
   no_rounding = true,
+  no_shadow = true,
   decorate = false,
   persistent = true,
-  default_name =
-  "gaming"
+  default_name = "gaming"
 })
 
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
@@ -171,19 +162,37 @@ hl.window_rule({
   max_size = { 1, 1 },
   opacity = "0.0"
 })
-hl.window_rule({ match = { initial_title = [[\s*]] }, size = { "(monitor_w * 0.5)", "(monitor_h * 0.5)" }, center = true, float = true })
 
-hl.window_rule({ match = { initial_class = "^(kvantummanager|qt[5-6]ct|nwg-look|filechooser|minecraft-launcher)$" }, float = true })
-hl.window_rule({ match = { initial_class = "^(org.qbittorrent.qBittorrent|steam)$", initial_title = "negative:^(qBittorrent.*|Steam)$" }, float = true })
+-- hl.window_rule({ match = { initial_title = [[\s*]] }, size = { "(monitor_w * 0.5)", "(monitor_h * 0.5)" }, float = true, center = true })
+hl.window_rule({ match = { initial_title = "^$" }, size = { "(monitor_w * 0.5)", "(monitor_h * 0.5)" }, float = true, center = true })
+
+hl.window_rule({ match = { initial_class = "^(kvantummanager|qt[5-6]ct|nwg-look|filechooser|minecraft-launcher|QDiskInfo)$" }, float = true, center = true })
+hl.window_rule({ match = { initial_class = "^(org.qbittorrent.qBittorrent|steam)$", initial_title = "negative:^(qBittorrent.*|Steam)$" }, float = true})
+-- hl.window_rule({ match = { initial_class = "^(org.qbittorrent.qBittorrent|steam)$", initial_title = "negative:^(qBittorrent.*|Steam)$" }, float = true, center = true})
+
+hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[^(PCSX2.*(Settings|Debugger)|.*\[.*\.ini\]|RetroAchievements Login)$]] }, float = true })
+-- hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[^(PCSX2.*(Settings|Debugger)|.*\[.*\.ini\]|RetroAchievements Login)$]] }, float = true, center = true })
+hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[negative:^(PCSX2.*(Settings|Debugger|v[0-9.]+)|.*\[.*\.ini\]|RetroAchievements Login)$]], float = false }, content = "game" })
+hl.window_rule({ match = { initial_class = "pcsx2-qt", fullscreen = true }, content = "game" })
+
+hl.window_rule({ match = { initial_class = "dolphin-emu", title = [[^(Dolphin.*\(.*\))$]] }, content = "game" })
+hl.window_rule({ match = { initial_class = "dolphin-emu", initial_title = [[^(Dolphin)$]] }, content = "game" })
+hl.window_rule({ match = { initial_class = "dolphin-emu", fullscreen = true }, content = "game" })
+
+-- hl.window_rule({ match = { initial_title = [[^(RPCS3|(.+ \|)*.+\[\w+\]?)$]] }, content = "game" })
+hl.window_rule({ match = { initial_class = "rpcs3", initial_title = [[^(RPCS3|(.* \|)*.+\[\w*\]?)$]], float = false }, content = "game" })
+hl.window_rule({ match = { initial_class = "rpcs3", fullscreen = true }, content = "game" })
 
 hl.window_rule({ match = { xdg_tag = "^(proton-game)$" }, content = "game" })
-hl.window_rule({ match = { initial_class = [[^([Mm]inecraft\s?[0-9].*|steam_app.*|hl2_linux)$]] }, content = "game" })
-hl.window_rule({ match = { initial_class = "rpcs3", initial_title = [[RPCS3|(.+ \|)*.+\[\w+\]?]] }, content = "game" })
+-- hl.window_rule({ match = { initial_title = "" }, content = "game" })
+hl.window_rule({ match = { initial_class = [[^([Mm]inecraft\s?[0-9].*|steam_app_.*|hl2_linux)$]] }, content = "game" })
 
-hl.window_rule({ match = { initial_class = "steam_app.*", initial_title = [[\s*]] }, content = "none", tag = "close", no_follow_mouse = true })
-hl.window_rule({ match = { initial_title = [[^(Steam|EA|EADesktop|Ubisoft\s?Connect|Browse\s?for\s?Folder)$]] }, content = "none", center = true })
--- hl.window_rule({ match = { initial_class = "steam_app.*", float = true }, content = "none" })
--- hl.window_rule({ match = { initial_title = "^(EADesktop)$" }, content = "none" })
+hl.window_rule({ match = { initial_title = [[^(EADesktop)$]] }, content = "none"})
+hl.window_rule({ match = { initial_title = [[^(Steam|EA|EADesktop|Ubisoft\s?Connect|Browse\s?for\s?Folder)$]] }, content = "none" })
+-- hl.window_rule({ match = { initial_title = [[^(Steam|EA|EADesktop|Ubisoft\s?Connect|Browse\s?for\s?Folder)$]] }, content = "none", center = true })
+-- hl.window_rule({ match = { initial_class = "steam_app.*", initial_title = [[\s*]] }, content = "none", tag = "close", no_follow_mouse = true })
+-- hl.window_rule({ match = { initial_class = "steam_app.*", initial_title = "^$" }, content = "none", tag = "close", no_follow_mouse = true })
+hl.window_rule({ match = { initial_class = "steam_app_default", initial_title = "^$" }, content = "none", tag = "close", no_follow_mouse = true })
 
 hl.window_rule({
   name = "games_rule",
@@ -191,16 +200,27 @@ hl.window_rule({
   dim_around = false,
   decorate = false,
   no_anim = true,
-  no_shadow = true,
+  no_auto_hdr = true,
   no_dim = true,
   no_blur = true,
+  no_glow = true,
+  no_shadow = true,
+  no_wobble = true,
+  opaque = true,
   render_unfocused = true,
   immediate = true,
+  idle_inhibit = "fullscreen",
   tag = "game"
 })
 
+-- hl.window_rule({ match = { tag = "floating" }, float = true, center = true })
+local fullscreen_rules = {}
+
+fullscreen_rules[1] = hl.window_rule({ match = { fullscreen_state_client = 2 }, fullscreen_state = "3 3", sync_fullscreen = true })
+fullscreen_rules[2] = hl.window_rule({ match = { initial_class = [[^([Mm]inecraft\s?[0-9].*)$]] }, fullscreen_state = "3 3", sync_fullscreen = true })
+
 -- hl.window_rule({ match = { class = [[^(dyinglightgame_x64_rwdi.exe)$]] }, immediate = false })
-hl.window_rule({ match = { content = 3 }, workspace = "name:gaming" })
+hl.window_rule({ match = { content = 3 }, workspace = "10" })
 
 hl.config({
   general = {
@@ -272,10 +292,14 @@ hl.config({
   }
 })
 
+hl.permission({ binary = "/(usr/(local/)?)?(lib(32|64)?|libexec)/xdg-desktop-portal(-(hyprland|gtk|termfilechooser))?", type = "screencopy", mode = "allow" })
+-- hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/(usr/(local/)?)?(sbin|bin)/(grim)", type = "screencopy", mode = "allow" })
+hl.permission({ binary = "/(usr/(local/)?)?(sbin|bin)/(hyprpm)", type = "plugin", mode = "allow" })
 hl.permission({ binary = ".*", type = "screencopy", mode = "ask" })
-hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-(hyprland|gtk|termfilechooser)", type = "screencopy", mode = "allow" })
-hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal", type = "screencopy", mode = "allow" })
-hl.permission({ binary = "/usr/(bin|local/bin)/hyprpm", type = "plugin", mode = "allow" })
+hl.permission({ binary = ".*", type = "plugin", mode = "ask" })
+
+-- hl.device({ name = "dualsense-wireless-controller-touchpad", enabled = false })
 
 -- hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
 -- hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
@@ -320,8 +344,12 @@ hl.bind(mod .. " + Z", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + F11", function()
   local w = hl.get_active_window()
   if w then
-    hl.dispatch(hl.dsp.window.fullscreen_state({ internal = 2, client = 2, window = w }))
-    hl.notification.create({ text = "Synchronized fullscreen states on window: " .. w.title, timeout = 5000, icon = "ok" })
+    for i,_ in ipairs(fullscreen_rules)do
+      fullscreen_rules[i]:set_enabled(not fullscreen_rules[i]:is_enabled())
+    end
+    hl.notification.create({ text = (fullscreen_rules[1]:is_enabled() and "Enabled" or "Disabled") .. " fullscreen rules", timeout = 5000, icon = "ok" })
+    -- hl.dispatch(hl.dsp.window.fullscreen_state({ internal = 2, client = 2, window = w }))
+    -- hl.notification.create({ text = "Synchronized fullscreen states on window: " .. w.title, timeout = 5000, icon = "ok" })
   end
 end)
 
@@ -367,6 +395,42 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+
+hl.bind("Print", function ()
+  local w = hl.get_active_window()
+  if w then
+    local pictures = io.popen("xdg-user-dir PICTURES", "r"):read("l") or (home .. "/Pictures")
+    local filename = pictures .. "/Screenshots/Screenshot-" .. os.date("%Y-%m-%dT%H:%M:%S%z") .. ".png"
+    hl.exec_cmd("grim - | tee " .. filename .. " | wl-copy")
+    hl.notification.create({ text = "Screenshot saved at: " .. filename, timeout = 5000, icon = "ok" })
+  end
+end, { locked = true })
+
+hl.bind("SHIFT + Print", function ()
+  local w = hl.get_active_window()
+  if w then
+    local pictures = io.popen("xdg-user-dir PICTURES", "r"):read("l") or (home .. "/Pictures")
+    local filename = pictures .. "/Screenshots/Screenshot-" .. os.date("%Y-%m-%dT%H:%M:%S%z") .. ".png"
+    hl.exec_cmd("grim -g " .. "'" .. w.at["x"] .. "," .. w.at["y"] .. " " .. w.size["x"] .. "x" .. w.size["y"] .. "' - | tee " .. filename .. " | wl-copy")
+    hl.notification.create({ text = "Screenshot saved at: " .. filename, timeout = 5000, icon = "ok" })
+  end
+end, { locked = true })
+
+hl.bind(mod .. " + Print", function ()
+  local w = hl.get_active_window()
+  if w then
+    hl.exec_cmd("grim - | wl-copy")
+    hl.notification.create({ text = "Screenshot saved to clipboard", timeout = 5000, icon = "ok" })
+  end
+end, { locked = true })
+
+hl.bind(mod .. " + SHIFT + Print", function ()
+  local w = hl.get_active_window()
+  if w then
+    hl.exec_cmd("grim -g " .. "'" .. w.at["x"] .. "," .. w.at["y"] .. " " .. w.size["x"] .. "x" .. w.size["y"] .. "' - | wl-copy")
+    hl.notification.create({ text = "Screenshot saved to clipboard", timeout = 5000, icon = "ok" })
+  end
+end, { locked = true })
 
 -- hl.gesture({
 --   fingers = 3,

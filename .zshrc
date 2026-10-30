@@ -38,6 +38,10 @@ source "${ZSH}/oh-my-zsh.sh"
 # Usage
 source <(usage g completion-init zsh)
 
+if [[ "$ZSH_SUBSHELL" -ge 1 ]]; then
+  :
+fi
+
 ## Yazi
 y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -53,6 +57,10 @@ yadm() {
   export PYTHONWARNINGS="ignore"
   command yadm "$@"
   unset PYTHONWARNINGS
+}
+
+yay() {
+  (mise deactivate; command yay "$@")
 }
 
 # Aliases

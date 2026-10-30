@@ -23,12 +23,39 @@ local color_scheme = {
   }
 }
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "catppuccin-mocha-dark-cursors")
-hl.env("HYPRCURSOR_SIZE", os.getenv("XCURSOR_SIZE"))
-hl.env("HYPRCURSOR_THEME", os.getenv("XCURSOR_THEME"))
+local font = "'NotoSans Nerd Font Propo Regular 9'"
+local docfont = "'NotoSerif Nerd Font Propo Regular 12'"
+local monofont = "'CaskaydiaMono Nerd Font Mono Regular 11'"
+local icon_theme = "Papirus-Dark"
+local cursor_theme = "catppuccin-mocha-dark-cursors"
+local cursor_size = 24
+local gtk_theme = "Adwaita-dark"
+hl.env("HYPRCURSOR_THEME", cursor_theme)
+hl.env("HYPRCURSOR_SIZE", cursor_size)
+hl.env("XCURSOR_THEME", cursor_theme)
+hl.env("XCURSOR_SIZE", cursor_size)
 
 hl.on("hyprland.start", function()
+  hl.exec_cmd("openrc -U graphical")
+  os.execute("gsettings set org.gnome.desktop.wm.preferences button-layout 'appmenu'")
+  os.execute("gsettings set org.gnome.desktop.sound event-sounds true")
+  os.execute("gsettings set org.gnome.desktop.sound input-feedback-sounds false")
+  os.execute("gsettings set org.gnome.desktop.interface font-hinting 'full'")
+  os.execute("gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'")
+  os.execute("gsettings set org.gnome.desktop.interface font-rga-order 'rgb'")
+  os.execute("gsettings set org.gnome.desktop.interface text-scaling-factor 1.0")
+  os.execute("gsettings set org.gnome.desktop.interface toolbar-icons-size 'small'")
+  os.execute("gsettings set org.gnome.desktop.interface toolbar-style 'both-horiz'")
+  os.execute("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
+  os.execute("gsettings set org.gnome.desktop.interface gtk-theme " .. gtk_theme)
+  os.execute("gsettings set org.gnome.desktop.interface font-name " .. font)
+  os.execute("gsettings set org.gnome.desktop.interface document-font-name " .. docfont)
+  os.execute("gsettings set org.gnome.desktop.interface monospace-font-name " .. monofont)
+  os.execute("gsettings set org.gnome.desktop.interface icon-theme " .. icon_theme)
+  os.execute("gsettings set org.gnome.desktop.interface cursor-theme " .. cursor_theme)
+  os.execute("gsettings set org.gnome.desktop.interface cursor-size " .. cursor_size)
+
+  hl.exec_cmd("nwg-look -x; xsettingsd")
   local uid, ssh_agent_sock, xdg_runtime_dir, ssh_auth_sock, dbus_session_bus_address
   uid = io.popen("id -u " .. user, "r")
   if uid then
@@ -44,13 +71,6 @@ hl.on("hyprland.start", function()
     uid:close()
   end
 
-  hl.env("ICONTHEME", "Papirus-Dark")
-  hl.env("FONT", "NotoSans Nerd Font Propo Regular")
-  hl.env("FONTSIZE", "12")
-  hl.env("DOCFONT", "NotoSerif Nerd Font Propo Regular")
-  hl.env("DOCFONTSIZE", "12")
-  hl.env("MONOFONT", "CaskaydiaMono Nerd Font Mono Regular")
-  hl.env("MONOFONTSIZE", "14")
   hl.env("DXVK_CONFIG_FILE", home .. "/.config/dxvk.conf")
   hl.env("__GL_VRR_ALLOWED", "1")
   hl.env("__GL_GSYNC_ALLOWED", "1")
@@ -65,7 +85,6 @@ hl.on("hyprland.start", function()
   hl.env("CARGO_HOME", "/tmp/cargo")
 
   hl.exec_cmd("hyprpaper")
-  hl.exec_cmd("openrc -U graphical")
   if io.popen("command -v lact", "r") then
     hl.exec_cmd("lact cli profile set Default")
   end
@@ -139,7 +158,8 @@ hl.config({
     default_monitor = "desc:Samsung Electric Company Odyssey G5 HX5Y200481"
   },
   quirks = {
-    skip_non_kms_dmabuf_formats = true
+    skip_non_kms_dmabuf_formats = false,
+    prefer_hdr = 0
   }
 })
 
