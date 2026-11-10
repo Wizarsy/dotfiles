@@ -38,9 +38,9 @@ source "${ZSH}/oh-my-zsh.sh"
 # Usage
 source <(usage g completion-init zsh)
 
-if [[ "$ZSH_SUBSHELL" -ge 1 ]]; then
-  :
-fi
+# if [[ "$ZSH_SUBSHELL" -ge 1 ]]; then
+#   :
+# fi
 
 ## Yazi
 y() {

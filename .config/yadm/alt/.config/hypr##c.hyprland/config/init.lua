@@ -128,13 +128,13 @@ end)
 -- end)
 
 hl.workspace_rule({
-  workspace = "10",
+  workspace = "Gaming",
   monitor = hl.get_config("cursor.default_monitor") or hl.get_monitors()[1].name,
   no_rounding = true,
   no_shadow = true,
   decorate = false,
   persistent = true,
-  default_name = "gaming"
+  -- default_name = "Gaming"
 })
 
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
@@ -220,7 +220,7 @@ fullscreen_rules[1] = hl.window_rule({ match = { fullscreen_state_client = 2 }, 
 fullscreen_rules[2] = hl.window_rule({ match = { initial_class = [[^([Mm]inecraft\s?[0-9].*)$]] }, fullscreen_state = "3 3", sync_fullscreen = true })
 
 -- hl.window_rule({ match = { class = [[^(dyinglightgame_x64_rwdi.exe)$]] }, immediate = false })
-hl.window_rule({ match = { content = 3 }, workspace = "10" })
+hl.window_rule({ match = { content = 3 }, workspace = "Gaming" })
 
 hl.config({
   general = {
@@ -366,6 +366,9 @@ for i = 1, 10 do
   hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
   hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
+
+hl.bind(mod .. " + " .. "G", hl.dsp.focus({ workspace = "Gaming" }))
+hl.bind(mod .. " + SHIFT + " .. "G", hl.dsp.window.move({ workspace = "Gaming" }))
 
 hl.bind(mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))

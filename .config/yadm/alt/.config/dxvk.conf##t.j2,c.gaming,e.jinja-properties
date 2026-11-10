@@ -52,7 +52,6 @@ dxgi.maxFrameRate = 60
 # [bioshock.exe]
 
 # [Cyberpunk2077.exe]
-# dxvk.maxFrameRate = 120
 
 # [Borderlands2.exe]
 # dxgi.customVendorId = 10de

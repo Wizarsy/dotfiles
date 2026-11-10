@@ -158,7 +158,7 @@ hl.config({
     default_monitor = "desc:Samsung Electric Company Odyssey G5 HX5Y200481"
   },
   quirks = {
-    skip_non_kms_dmabuf_formats = false,
+    skip_non_kms_dmabuf_formats = true,
     prefer_hdr = 0
   }
 })
