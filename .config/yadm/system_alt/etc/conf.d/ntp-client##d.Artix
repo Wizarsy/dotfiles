@@ -19,3 +19,4 @@ NTPCLIENT_OPTS="-s -b -u \
 # being up & running before we try to run.  Otherwise, you
 # can disable this.
 rc_use="dns"
+rc_need="net-online"

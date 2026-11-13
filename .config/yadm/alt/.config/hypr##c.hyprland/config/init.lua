@@ -175,6 +175,8 @@ hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[^(PCSX2
 hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[negative:^(PCSX2.*(Settings|Debugger|v[0-9.]+)|.*\[.*\.ini\]|RetroAchievements Login)$]], float = false }, content = "game" })
 hl.window_rule({ match = { initial_class = "pcsx2-qt", fullscreen = true }, content = "game" })
 
+hl.window_rule({ match = { initial_class = "org.azahar_emu.Azahar" }, content = "game" })
+
 hl.window_rule({ match = { initial_class = "dolphin-emu", title = [[^(Dolphin.*\(.*\))$]] }, content = "game" })
 hl.window_rule({ match = { initial_class = "dolphin-emu", initial_title = [[^(Dolphin)$]] }, content = "game" })
 hl.window_rule({ match = { initial_class = "dolphin-emu", fullscreen = true }, content = "game" })
@@ -299,7 +301,8 @@ hl.permission({ binary = "/(usr/(local/)?)?(sbin|bin)/(hyprpm)", type = "plugin"
 hl.permission({ binary = ".*", type = "screencopy", mode = "ask" })
 hl.permission({ binary = ".*", type = "plugin", mode = "ask" })
 
--- hl.device({ name = "dualsense-wireless-controller-touchpad", enabled = false })
+hl.device({ name = "dualsense-wireless-controller-touchpad", enabled = false })
+hl.device({ name = "sony-interactive-entertainment-dualsense-wireless-controller-touchpad", enabled = false })
 
 -- hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
 -- hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
