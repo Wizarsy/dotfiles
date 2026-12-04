@@ -172,18 +172,18 @@ hl.window_rule({ match = { initial_class = "^(org.qbittorrent.qBittorrent|steam)
 
 hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[^(PCSX2.*(Settings|Debugger)|.*\[.*\.ini\]|RetroAchievements Login)$]] }, float = true })
 -- hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[^(PCSX2.*(Settings|Debugger)|.*\[.*\.ini\]|RetroAchievements Login)$]] }, float = true, center = true })
-hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[negative:^(PCSX2.*(Settings|Debugger|v[0-9.]+)|.*\[.*\.ini\]|RetroAchievements Login)$]], float = false }, content = "game" })
-hl.window_rule({ match = { initial_class = "pcsx2-qt", fullscreen = true }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "pcsx2-qt", initial_title = [[negative:^(PCSX2.*(Settings|Debugger|v[0-9.]+)|.*\[.*\.ini\]|RetroAchievements Login)$]], float = false }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "pcsx2-qt", fullscreen = true }, content = "game" })
 
-hl.window_rule({ match = { initial_class = "org.azahar_emu.Azahar" }, content = "game" })
+hl.window_rule({ match = { initial_class = "^(org.azahar_emu.Azahar|Ryujinx|eden|info.cemu.Cemu|rpcs3|pcsx2-qt|dolphin-emu|PPSSPPSDL)$" }, content = "game" })
 
-hl.window_rule({ match = { initial_class = "dolphin-emu", title = [[^(Dolphin.*\(.*\))$]] }, content = "game" })
-hl.window_rule({ match = { initial_class = "dolphin-emu", initial_title = [[^(Dolphin)$]] }, content = "game" })
-hl.window_rule({ match = { initial_class = "dolphin-emu", fullscreen = true }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "dolphin-emu", title = [[^(Dolphin.*\(.*\))$]] }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "dolphin-emu", initial_title = [[^(Dolphin)$]] }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "dolphin-emu", fullscreen = true }, content = "game" })
 
 -- hl.window_rule({ match = { initial_title = [[^(RPCS3|(.+ \|)*.+\[\w+\]?)$]] }, content = "game" })
-hl.window_rule({ match = { initial_class = "rpcs3", initial_title = [[^(RPCS3|(.* \|)*.+\[\w*\]?)$]], float = false }, content = "game" })
-hl.window_rule({ match = { initial_class = "rpcs3", fullscreen = true }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "rpcs3", initial_title = [[^(RPCS3|(.* \|)*.+\[\w*\]?)$]], float = false }, content = "game" })
+-- hl.window_rule({ match = { initial_class = "rpcs3", fullscreen = true }, content = "game" })
 
 hl.window_rule({ match = { xdg_tag = "^(proton-game)$" }, content = "game" })
 -- hl.window_rule({ match = { initial_title = "" }, content = "game" })

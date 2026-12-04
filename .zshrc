@@ -22,6 +22,7 @@ zstyle ':omz:plugins:eza' 'git-status' yes
 zstyle ':omz:plugins:eza' 'header' yes
 zstyle ':omz:plugins:eza' 'icons' yes
 zstyle ':omz:plugins:eza' 'show-group' yes
+zstyle ':omz:plugins:eza' 'size-prefix' binary
 
 zstyle ':omz:update' mode auto
 zstyle ':omz:update' frequency 7
@@ -69,5 +70,6 @@ alias cat="bat"
 alias find="fd"
 alias grep="rg"
 alias du="dust"
+alias df="duf"
 alias rm="trash"
 
