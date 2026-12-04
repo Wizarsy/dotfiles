@@ -31,7 +31,8 @@ zstyle ':omz:update' verbose default
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 fpath+=${ZSH_CUSTOM:-${ZSH:-~/.oh-my-zsh}/custom}/plugins/zsh-completions/src
-autoload -U compinit && compinit
+autoload -U compinit
+compinit -d "${HOME}/.cache/.zcompdump-${ZSH_VERSION}"
 
 source "${ZSH}/oh-my-zsh.sh"
 [[ ! -f "${HOME}/.p10k.zsh" ]] || source "${HOME}/.p10k.zsh"
