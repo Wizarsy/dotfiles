@@ -51,7 +51,7 @@ minimal-bootstrap() {
   )
   local deps_pkgs=(
     chafa ffmpeg imagemagick graphicsmagick pandoc poppler
-    python-gobject resvg tesseract-data nss-mdns usage
+    python-gobject resvg nss-mdns usage ufw
   )
   $INSTALL "${pkgs[@]}"
   $INSTALL --asdeps "${deps_pkgs[@]}"
@@ -227,7 +227,9 @@ gaming-bootstrap() {
 openrc-bootstrap() {
   git clone https://github.com/Wizarsy/PKGBUILDs /tmp/PKGBUILDs
   makepkg --noconfirm --needed --asdeps -sri -D /tmp/PKGBUILDs/ananicy-cpp-git
+  sudo -v
   makepkg --noconfirm --needed -sri -D /tmp/PKGBUILDs/bpftune-git
+  sudo -v
 
   local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc ssh-agent-openrc)
   local sys_boot_services=(metalog dbus)
