@@ -66,7 +66,7 @@ minimal-bootstrap() {
   git clone https://github.com/Aloxaf/fzf-tab "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/fzf-tab"
   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k"
   
-  ya pkg install
+  ya pkg install --discard
   ln -sf "${XDG_CONFIG_HOME:-$HOME/.config}/yazi/plugins/lsblk-mount.yazi" "${XDG_CONFIG_HOME:-$HOME/.config}/yazi/plugins/mount.yazi"
   sudo -n fc-cache -fv
   fc-cache -fv
