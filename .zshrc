@@ -4,7 +4,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   . "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# Env
+## Env
 ZSH="${HOME}/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 ZSH_COMPDUMP="${HOME}/.cache/.zcompdump-${ZSH_VERSION}"
@@ -38,13 +38,6 @@ source "${ZSH}/oh-my-zsh.sh"
 
 source <(usage g completion-init zsh)
 
-compinit -d "$ZSH_COMPDUMP"
-zrecompile -q -p "$ZSH_COMPDUMP"
-
-# if [[ "$ZSH_SUBSHELL" -ge 1 ]]; then
-#   :
-# fi
-
 ## Yazi
 y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
@@ -66,7 +59,7 @@ yay() {
   (mise deactivate; command yay "$@")
 }
 
-# Aliases
+## Aliases
 alias up="yay;yay -Yc --noconfirm"
 alias cat="bat"
 alias find="fd"
