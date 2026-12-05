@@ -51,7 +51,7 @@ minimal-bootstrap() {
   )
   local deps_pkgs=(
     chafa ffmpeg imagemagick graphicsmagick pandoc poppler
-    python-gobject resvg tesseract-data nss-mdns
+    python-gobject resvg tesseract-data nss-mdns usage
   )
   $INSTALL "${pkgs[@]}"
   $INSTALL --asdeps "${deps_pkgs[@]}"
