@@ -236,6 +236,7 @@ openrc-bootstrap() {
   local sys_default_services=(fwupd power-profiles-daemon ufw scx_loader ananicy-cpp bpftune ntpd hwclock)
   local user_boot_services=(dbus)
   local user_default_services=(ssh-agent)
+  mkdir -p "${HOME}/.config/rc/"{conf.d,runlevels/{boot,default,shutdown}}
   if [[ -n "$(yadm config --get local.class desktop)" ]]; then
     mkdir -p "${HOME}/.config/rc/runlevels/graphical"
     rc-update -U -s default graphical
