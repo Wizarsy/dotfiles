@@ -14,7 +14,7 @@ GOPATH="${HOME}/.cache/go"
 export BUILDDIR CARGO_HOME GOPATH AURDEST
 
 prepare-bootstrap() {
-  local pkgs=(curl git base-devel mold)
+  local pkgs=(curl git)
 
   [[ -x "$(command -v sudo)" ]] || exit 1
 
