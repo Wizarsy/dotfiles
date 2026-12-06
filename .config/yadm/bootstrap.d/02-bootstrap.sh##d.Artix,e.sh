@@ -49,7 +49,7 @@ minimal-bootstrap() {
     mediainfo cachyos-ananicy-rules lsb-release
   )
   local deps_pkgs=(
-    chafa ffmpeg imagemagick graphicsmagick pandoc poppler
+    chafa ffmpeg imagemagick pandoc poppler
     python-gobject resvg nss-mdns usage ufw python-j2cli
   )
   $INSTALL "${pkgs[@]}"
