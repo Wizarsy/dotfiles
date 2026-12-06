@@ -243,9 +243,9 @@ openrc-bootstrap() {
   sudo -v
 
   local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc ssh-agent-openrc pipewire-pulse-openrc pipewire-openrc wireplumber-openrc)
-  local sys_boot_services=(metalog dbus)
+  local sys_boot_services=(metalog dbus hwclock)
   local sys_default_services=(fwupd power-profiles-daemon ufw scx_loader ananicy-cpp bpftune ntpd)
-  local user_boot_services=(dbus hwclock)
+  local user_boot_services=(dbus)
   local user_default_services=(ssh-agent)
   mkdir -p "${HOME}/.config/rc/"{conf.d,runlevels/{boot,default,shutdown}}
   if [[ -n "$(yadm config --get local.class desktop)" ]]; then
