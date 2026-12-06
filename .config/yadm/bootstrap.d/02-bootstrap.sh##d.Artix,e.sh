@@ -5,7 +5,6 @@
 INSTALL="yay -S --noconfirm --needed --norebuild"
 UPDATE="yay -Sy"
 CLEAN="yay -Yc --noconfirm"
-# read -r HOST < /etc/hostname
 
 AURDEST="${HOME}/.cache/yay"
 BUILDDIR="${HOME}/.cache/makepkg"
@@ -15,7 +14,7 @@ GOPATH="${HOME}/.cache/go"
 export BUILDDIR CARGO_HOME GOPATH AURDEST
 
 prepare-bootstrap() {
-  local pkgs=(curl git base-devel mold axel)
+  local pkgs=(curl git base-devel mold)
 
   [[ -x "$(command -v sudo)" ]] || exit 1
 

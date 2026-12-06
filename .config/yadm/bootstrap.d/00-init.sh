@@ -13,8 +13,11 @@ case $HOST in
     YADM_CLASSES=(pacman ssd hdd btrfs xfs zram networkmanager docker desktop wayland hyprland mobile ufw openrc)
     YADM_UPDATE_REMOTE=1
     ;;
-  INSPIRON-N4010|LATITUDE-E6500)
+  INSPIRON-N4010)
     YADM_CLASSES=(pacman ssd btrfs xfs zram dhcpcd docker samba server mobile ufw openrc)
+    ;;
+  LATITUDE-E6500)
+    YADM_CLASSES=(pacman ssd btrfs xfs zram dhcpcd docker server mobile ufw openrc)
     ;;
   *)
     ;;
