@@ -6,18 +6,18 @@ YADM_UPDATE_REMOTE=""
 
 case $HOST in
   X570-AORUS-PRO)
-    YADM_CLASSES=(pacman ssd hdd btrfs xfs zram dhcpcd docker nvidia gaming desktop wayland hyprland ufw openrc)
+    YADM_CLASSES=(pacman pipewire ssd hdd btrfs xfs zram dhcpcd docker nvidia gaming desktop wayland hyprland ufw openrc)
     YADM_UPDATE_REMOTE=1
     ;;
   VOSTRO-5320)
-    YADM_CLASSES=(pacman ssd hdd btrfs xfs zram networkmanager docker desktop wayland hyprland mobile ufw openrc)
+    YADM_CLASSES=(pacman pipewire ssd hdd btrfs xfs zram networkmanager docker desktop wayland hyprland mobile ufw openrc)
     YADM_UPDATE_REMOTE=1
     ;;
   INSPIRON-N4010)
-    YADM_CLASSES=(pacman ssd btrfs xfs zram dhcpcd docker samba server mobile ufw openrc)
+    YADM_CLASSES=(pacman pipewire ssd btrfs xfs zram dhcpcd docker samba server mobile ufw openrc)
     ;;
   LATITUDE-E6500)
-    YADM_CLASSES=(pacman ssd btrfs xfs zram dhcpcd docker server mobile ufw openrc)
+    YADM_CLASSES=(pacman pipewire ssd btrfs xfs zram dhcpcd docker server mobile ufw openrc)
     ;;
   *)
     ;;

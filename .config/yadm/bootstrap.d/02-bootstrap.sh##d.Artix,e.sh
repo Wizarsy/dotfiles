@@ -213,6 +213,13 @@ ufw-bootstrap() {
   # $INSTALL --asdeps "${deps_pkgs[@]}"
 }
 
+pipewire-bootstrap() {
+  # local pkgs=(xwaylandvideobridge)
+  local deps_pkgs=(pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-libcamera pipewire-netjack2 pipewire-pulse pipewire-roc pipewire-v4l2 pipewire-x11-bell pipewire-zeroconf gst-plugin-pipewire)
+  # $INSTALL "${pkgs[@]}"
+  $INSTALL --asdeps "${deps_pkgs[@]}"
+}
+
 gaming-bootstrap() {
   local pkgs=(steam mangohud faugus-launcher minecraft-launcher protonplus)
   local deps_pkgs=(ntsync-autoload lib32-pipewire-v4l2 lib32-pipewire-jack lib32-mangohud)
@@ -230,7 +237,7 @@ openrc-bootstrap() {
   makepkg --noconfirm --needed -sri -D /tmp/PKGBUILDs/bpftune-git
   sudo -v
 
-  local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc ssh-agent-openrc)
+  local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc ssh-agent-openrc pipewire-pulse-openrc pipewire-openrc wireplumber-openrc)
   local sys_boot_services=(metalog dbus)
   local sys_default_services=(fwupd power-profiles-daemon ufw scx_loader ananicy-cpp bpftune ntpd hwclock)
   local user_boot_services=(dbus)
