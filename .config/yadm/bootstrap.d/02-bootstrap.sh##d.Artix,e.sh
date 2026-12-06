@@ -14,7 +14,7 @@ GOPATH="${HOME}/.cache/go"
 export BUILDDIR CARGO_HOME GOPATH AURDEST
 
 prepare-bootstrap() {
-  local pkgs=(curl git)
+  local pkgs=(axel base-devel curl git mold)
 
   [[ -x "$(command -v sudo)" ]] || exit 1
 
@@ -123,10 +123,13 @@ dev-bootstrap() {
 }
 
 docker-bootstrap() {
-  local pkgs=(docker-compose lazydocker docker-credential-secretservice)
+  local pkgs=(docker-compose lazydocker)
   local deps_pkgs=(docker-buildx)
   $INSTALL "${pkgs[@]}"
   $INSTALL --asdeps "${deps_pkgs[@]}"
+  if [[ -n "$(yadm config --get local.class desktop)" ]]; then
+    $INSTALL docker-credential-secretservice
+  fi
   if [[ -n "$(yadm config --get local.class btrfs)" ]]; then
     sudo -n mkdir -p /var/lib/docker/volumes
     sudo -n chattr +C /var/lib/docker/volumes
@@ -217,7 +220,7 @@ ufw-bootstrap() {
 
 pipewire-bootstrap() {
   # local pkgs=(xwaylandvideobridge)
-  local deps_pkgs=(pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-libcamera pipewire-netjack2 pipewire-pulse pipewire-roc pipewire-v4l2 pipewire-x11-bell pipewire-zeroconf gst-plugin-pipewire)
+  local deps_pkgs=(pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-libcamera pipewire-netjack2 pipewire-pulse pipewire-roc pipewire-v4l2 pipewire-x11-bell pipewire-zeroconf gst-plugin-pipewire wireplumber)
   # $INSTALL "${pkgs[@]}"
   $INSTALL --asdeps "${deps_pkgs[@]}"
 }
@@ -234,9 +237,9 @@ gaming-bootstrap() {
 
 openrc-bootstrap() {
   git clone https://github.com/Wizarsy/PKGBUILDs /tmp/PKGBUILDs
-  makepkg --noconfirm --needed --asdeps -sri -D /tmp/PKGBUILDs/ananicy-cpp-git
+  pacman -T ananicy-cpp-git &> /dev/null || makepkg --noconfirm --needed --asdeps -sri -D /tmp/PKGBUILDs/ananicy-cpp-git
   sudo -v
-  makepkg --noconfirm --needed -sri -D /tmp/PKGBUILDs/bpftune-git
+  pacman -T bpftune-git &> /dev/null || makepkg --noconfirm --needed -sri -D /tmp/PKGBUILDs/bpftune-git
   sudo -v
 
   local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc ssh-agent-openrc pipewire-pulse-openrc pipewire-openrc wireplumber-openrc)
