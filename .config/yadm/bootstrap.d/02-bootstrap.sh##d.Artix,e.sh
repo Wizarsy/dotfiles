@@ -166,10 +166,10 @@ hyprland-bootstrap() {
 }
 
 mobile-bootstrap() {
-  local pkgs=(brightnessctl)
-  local deps_pkgs=(wpa_supplicant)
+  local pkgs=(brightnessctl wpa_supplicant)
+  # local deps_pkgs=()
   $INSTALL "${pkgs[@]}"
-  $INSTALL --asdeps "${deps_pkgs[@]}"
+  # $INSTALL --asdeps "${deps_pkgs[@]}"
 }
 
 ufw-bootstrap() {
