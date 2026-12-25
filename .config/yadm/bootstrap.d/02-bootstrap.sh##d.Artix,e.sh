@@ -120,6 +120,11 @@ server-bootstrap() {
 
 dev-bootstrap() {
   return
+
+}
+
+openntpd-bootstrap() {
+  return
 }
 
 docker-bootstrap() {
@@ -169,7 +174,7 @@ hyprland-bootstrap() {
 }
 
 mobile-bootstrap() {
-  local pkgs=(brightnessctl wpa_supplicant)
+  local pkgs=(brightnessctl wpa_supplicant pkcs11-provider)
   # local deps_pkgs=()
   $INSTALL "${pkgs[@]}"
   # $INSTALL --asdeps "${deps_pkgs[@]}"
@@ -242,9 +247,9 @@ openrc-bootstrap() {
   pacman -T bpftune-git &> /dev/null || makepkg --noconfirm --needed -sri -D /tmp/PKGBUILDs/bpftune-git
   sudo -v
 
-  local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc ssh-agent-openrc pipewire-pulse-openrc pipewire-openrc wireplumber-openrc)
+  local pkgs=(ananicy-cpp-openrc fwupd-openrc openssh-openrc power-profiles-daemon-openrc ufw-openrc scx_loader-openrc dbus-openrc pipewire-pulse-openrc pipewire-openrc wireplumber-openrc)
   local sys_boot_services=(metalog dbus hwclock)
-  local sys_default_services=(fwupd power-profiles-daemon ufw scx_loader ananicy-cpp bpftune ntpd)
+  local sys_default_services=(power-profiles-daemon ufw scx_loader ananicy-cpp bpftune)
   local user_boot_services=(dbus)
   local user_default_services=(ssh-agent)
   mkdir -p "${HOME}/.config/rc/"{conf.d,runlevels/{boot,default,shutdown}}
@@ -258,6 +263,10 @@ openrc-bootstrap() {
   if [[ -n "$(yadm config --get local.class hyprland)" ]]; then
     pkgs+=(greetd-openrc)
     sys_default_services+=(greetd)
+  fi
+  if [[ -n "$(yadm config --get local.class openntpd)" ]]; then
+    pkgs+=(openntpd-openrc)
+    sys_default_services+=(ntpd)
   fi
   if [[ -n "$(yadm config --get local.class docker)" ]]; then
     pkgs+=(docker-openrc)

@@ -51,6 +51,10 @@ dxgi.maxFrameRate = 60
 
 # [bioshock.exe]
 
+[BioShockInfinite.exe]
+d3d11.samplerAnisotropy = -1
+d3d9.samplerAnisotropy = -1
+
 # [Cyberpunk2077.exe]
 
 # [Borderlands2.exe]
@@ -80,6 +84,9 @@ dxgi.maxFrameLatency = 0
 # [MonsterHunterWorld.exe]
 
 # [nioh2.exe]
+
+# [PUKEY_GODDESS_SHOT_TRICK.exe]
+# dxvk.enableDescriptorHeap = False
 
 [Remnant-Win64-Shipping.exe]
 dxvk.latencySleep = False

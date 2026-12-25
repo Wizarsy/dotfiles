@@ -1,0 +1,3 @@
+modules_wlan0="dhcpcd wpa_supplicant"
+config_wlan0="dhcp"
+dhcpcd_wlan0="-h X570-AORUS-PRO-WIRELESS"

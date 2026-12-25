@@ -1,10 +1,12 @@
+rc_after="net.eth*"
+
 modules_wlan0="wpa_supplicant"
 
-config_wlan0="192.168.0.201/24
-fd4c:107d:ef81::2/48"
+config_wlan0="192.168.0.128/24"
 
-routes_wlan0="192.168.0.0/24 dev wlan0 table 101 scope link
-default via 192.168.0.1 dev wlan0 table 101
-default via 192.168.0.1 dev wlan0"
+routes_wlan0="192.168.0.128/25 dev wlan0 src 192.168.0.128 table 101 scope link
+192.168.0.128/25 dev wlan0 src 192.168.0.128 scope link
+default via 192.168.0.1 dev wlan0 src 192.168.0.128 table 101
+default via 192.168.0.1 dev wlan0 src 192.168.0.128"
 
-rules_wlan0="from 192.168.0.201 table 101 priority 101"
+rules_wlan0="from 192.168.0.128 table 101 priority 101"

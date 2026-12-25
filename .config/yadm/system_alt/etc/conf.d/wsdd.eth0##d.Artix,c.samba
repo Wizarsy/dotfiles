@@ -10,3 +10,4 @@
 # Additional options for the daemon, e.g. to listen on interface eth0 only.
 # Refer to wsdd(1) for details.
 WSDD_OPTS="-i eth0"
+rc_need="!net net.eth0"

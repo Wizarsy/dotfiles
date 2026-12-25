@@ -7,6 +7,7 @@ fi
 ## Env
 ZSH="${HOME}/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
+HISTFILE="${HOME}/.cache/.zsh_history"
 ZSH_COMPDUMP="${HOME}/.cache/.zcompdump-${ZSH_VERSION}"
 ZSH_AUTOSUGGEST_STRATEGY=("history" "completion")
 ZOXIDE_CMD_OVERRIDE="cd"
