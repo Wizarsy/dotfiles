@@ -120,7 +120,6 @@ server-bootstrap() {
 
 dev-bootstrap() {
   return
-
 }
 
 openntpd-bootstrap() {
